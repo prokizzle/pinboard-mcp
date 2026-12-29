@@ -9,7 +9,7 @@ function carrying(posts: readonly Bookmark[], tag: string): Bookmark[] {
   return posts.filter((p) => p.tags.some((t) => t.toLowerCase() === key));
 }
 
-function renamedTags(tags: readonly string[], from: readonly string[], to: string): string[] {
+export function renamedTags(tags: readonly string[], from: readonly string[], to: string): string[] {
   const keys = new Set(from.map((t) => t.toLowerCase()));
   const replaced = tags.map((t) => (keys.has(t.toLowerCase()) ? to : t));
   return replaced.filter((t, i) => replaced.findIndex((u) => u.toLowerCase() === t.toLowerCase()) === i);

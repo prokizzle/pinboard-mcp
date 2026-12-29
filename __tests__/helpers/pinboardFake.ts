@@ -16,14 +16,15 @@ export function pinboardFake(extra: Route[] = [], overrides: Partial<PinboardSta
     ...overrides,
   };
   const done = () => json({ result_code: "done" });
+  // Extra routes come first so a test can override a default Pinboard method.
   const fetch = fakeFetch([
+    ...extra,
     pinboardRoute("posts/update", () => json({ update_time: state.updateTime })),
     pinboardRoute("posts/all", () => json(state.posts)),
     pinboardRoute("tags/get", () => json(state.tags)),
     pinboardRoute("posts/add", done),
     pinboardRoute("posts/delete", done),
     pinboardRoute("tags/rename", () => json({ result: "done" })),
-    ...extra,
   ]);
   const callsTo = (method: string) => fetch.calls.filter((u) => u.pathname === `/v1/${method}`);
   return { fetch, state, callsTo };
