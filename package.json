@@ -1,0 +1,45 @@
+{
+  "name": "@prokizzle/pinboard-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for searching and tidying a Pinboard account",
+  "type": "module",
+  "license": "MIT",
+  "author": "Nick Prokesch",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/prokizzle/pinboard-mcp.git"
+  },
+  "keywords": [
+    "mcp",
+    "pinboard",
+    "bookmarks",
+    "model-context-protocol"
+  ],
+  "bin": {
+    "pinboard-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.6.0",
+    "htmlparser2": "^12.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "@modelcontextprotocol/client": "^2.6.0",
+    "@types/node": "^24.19.5",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
