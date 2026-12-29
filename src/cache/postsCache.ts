@@ -69,7 +69,11 @@ export class PostsCache {
     await this.loadDisk();
     const now = this.opts.now();
     if (this.state && this.lastCheckAt !== null && now - this.lastCheckAt < CHECK_INTERVAL_MS) {
-      return this.hasRemoteChanges(this.state) ? this.view(this.state, this.windowWaitMs()) : this.view(this.state);
+      if (!this.hasRemoteChanges(this.state)) return this.view(this.state);
+      const wait = this.windowWaitMs();
+      // Known remote changes and an open window: download now rather than report old posts as fresh.
+      if (wait > 0 || this.remoteUpdateTime === null) return this.view(this.state, wait);
+      return this.view(await this.fetchAll(this.remoteUpdateTime));
     }
     this.remoteUpdateTime = await this.opts.client.updateTime();
     this.lastCheckAt = this.opts.now();

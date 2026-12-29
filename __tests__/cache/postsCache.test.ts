@@ -76,6 +76,23 @@ describe("PostsCache", () => {
     expect((await s.cache.get()).stale).toBe(true);
   });
 
+  test("a change seen inside the window refetches once the window opens, even within 60 s of the check", async () => {
+    const s = setup(null);
+    await s.cache.get();
+    s.clock.advance(250000);
+    s.state.updateTime = "2026-12-28T13:00:00Z";
+    s.state.posts = s.state.posts.slice(0, 2);
+    const early = await s.cache.get();
+    expect(early.stale).toBe(true);
+    expect(early.retryAfterSeconds).toBe(50);
+    s.clock.advance(51000);
+    const view = await s.cache.get();
+    expect(view.stale).toBe(false);
+    expect(view.posts).toHaveLength(2);
+    expect(s.callsTo("posts/all")).toHaveLength(2);
+    expect(s.callsTo("posts/update")).toHaveLength(2);
+  });
+
   test("a newer update time after the window refetches", async () => {
     const s = setup(null);
     await s.cache.get();

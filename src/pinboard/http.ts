@@ -12,6 +12,8 @@ const MAX_RETRIES = 4;
 const RETRY_KEY = "retry";
 const RATE_LIMIT_MESSAGE = "Pinboard is rate limiting this account; try again in a few minutes.";
 const AUTH_MESSAGE = "Pinboard rejected the token. Check PINBOARD_TOKEN.";
+/** Methods whose body is a map of tag names, so a "result" key is a tag, not a status. */
+const TAG_MAP_METHODS: ReadonlySet<string> = new Set(["tags/get"]);
 
 export class PinboardError extends Error {
   override name = "PinboardError";
@@ -38,7 +40,8 @@ function retryDelayMs(response: Response, attempt: number): number {
   return BASE_BACKOFF_MS * 2 ** attempt;
 }
 
-function resultError(body: unknown): string | null {
+function resultError(method: string, body: unknown): string | null {
+  if (TAG_MAP_METHODS.has(method)) return null;
   if (body === null || typeof body !== "object" || Array.isArray(body)) return null;
   const record = body as Record<string, unknown>;
   for (const key of ["result_code", "result"]) {
@@ -98,7 +101,7 @@ export class PinboardHttp {
     } catch {
       throw new PinboardError(`Pinboard response to ${method} was not valid JSON.`);
     }
-    const error = resultError(body);
+    const error = resultError(method, body);
     if (error !== null) throw new PinboardError(error);
     return body as T;
   }

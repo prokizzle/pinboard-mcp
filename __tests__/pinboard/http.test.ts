@@ -45,8 +45,14 @@ describe("PinboardHttp", () => {
   });
 
   test("does not treat a tag named result as a result code", async () => {
-    const { http } = makeHttp(fakeFetch([pinboardRoute("tags/get", () => json({ result: 3, ruby: 2 }))]));
-    await expect(http.get("tags/get")).resolves.toEqual({ result: 3, ruby: 2 });
+    const { http } = makeHttp(fakeFetch([pinboardRoute("tags/get", () => json({ result: "3", ruby: "2" }))]));
+    await expect(http.get("tags/get")).resolves.toEqual({ result: "3", ruby: "2" });
+  });
+
+  test("does not treat a tag named result_code as a result code", async () => {
+    const body = { result_code: "4", ruby: "2" };
+    const { http } = makeHttp(fakeFetch([pinboardRoute("tags/get", () => json(body))]));
+    await expect(http.get("tags/get")).resolves.toEqual(body);
   });
 
   test("retries 429 after 6000 ms", async () => {
