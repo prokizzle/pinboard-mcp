@@ -1,0 +1,156 @@
+[
+  {
+    "name": "title match outranks a URL match",
+    "input": {
+      "url": "https://python.example.org/post",
+      "title": "Learning Ruby",
+      "existingTags": { "ruby": 1, "python": 10 },
+      "currentTags": [],
+      "max": 5
+    },
+    "expected": ["ruby", "python"]
+  },
+  {
+    "name": "two adjacent words match a hyphenated tag",
+    "input": {
+      "url": "https://example.org/a",
+      "title": "Intro to machine learning",
+      "existingTags": { "machine-learning": 4, "intro-course": 1 },
+      "currentTags": [],
+      "max": 5
+    },
+    "expected": ["machine-learning"]
+  },
+  {
+    "name": "host without its last label matches a tag",
+    "input": {
+      "url": "https://rubyonrails.org/guides",
+      "existingTags": { "rubyonrails": 3, "javascript": 1 },
+      "currentTags": [],
+      "max": 5
+    },
+    "expected": ["rubyonrails"]
+  },
+  {
+    "name": "plural word matches a singular tag",
+    "input": {
+      "url": "https://example.org/x",
+      "title": "Comparing databases",
+      "existingTags": { "database": 2 },
+      "currentTags": [],
+      "max": 5
+    },
+    "expected": ["database"]
+  },
+  {
+    "name": "private tags are never suggested",
+    "input": {
+      "url": "https://example.org/x",
+      "title": "Secret plans",
+      "existingTags": { ".secret": 5, "plans": 1 },
+      "currentTags": [],
+      "max": 5
+    },
+    "expected": ["plans"]
+  },
+  {
+    "name": "tags already on the bookmark are excluded, case-insensitively",
+    "input": {
+      "url": "https://example.org/x",
+      "title": "Ruby and Rails",
+      "existingTags": { "ruby": 9, "rails": 2 },
+      "currentTags": ["Ruby"],
+      "max": 5
+    },
+    "expected": ["rails"]
+  },
+  {
+    "name": "ties are broken by usage count, then by name",
+    "input": {
+      "url": "https://example.org/x",
+      "title": "alpha beta gamma",
+      "existingTags": { "gamma": 1, "alpha": 1, "beta": 3 },
+      "currentTags": [],
+      "max": 5
+    },
+    "expected": ["beta", "alpha", "gamma"]
+  },
+  {
+    "name": "no matches gives an empty list",
+    "input": {
+      "url": "https://example.org/x",
+      "title": "Nothing here",
+      "existingTags": { "ruby": 1 },
+      "currentTags": [],
+      "max": 5
+    },
+    "expected": []
+  },
+  {
+    "name": "diacritics are folded",
+    "input": {
+      "url": "https://example.org/x",
+      "title": "The best café in town",
+      "existingTags": { "cafe": 2 },
+      "currentTags": [],
+      "max": 5
+    },
+    "expected": ["cafe"]
+  },
+  {
+    "name": "max truncates the list",
+    "input": {
+      "url": "https://example.org/x",
+      "title": "red green blue",
+      "existingTags": { "red": 1, "green": 2, "blue": 3 },
+      "currentTags": [],
+      "max": 2
+    },
+    "expected": ["blue", "green"]
+  },
+  {
+    "name": "description outranks URL; URL path segments count",
+    "input": {
+      "url": "https://news.example.com/sqlite/release",
+      "description": "Postgres 19 is out.",
+      "existingTags": { "postgres": 1, "sqlite": 7 },
+      "currentTags": [],
+      "max": 5
+    },
+    "expected": ["postgres", "sqlite"]
+  },
+  {
+    "name": "scores add up across sources",
+    "input": {
+      "url": "https://example.org/rust/notes",
+      "title": "Go notes",
+      "description": "Comparing Rust and Go",
+      "existingTags": { "go": 1, "rust": 1, "notes": 50 },
+      "currentTags": [],
+      "max": 5
+    },
+    "expected": ["go", "notes", "rust"]
+  },
+  {
+    "name": "stopwords and one-letter tokens never match",
+    "input": {
+      "url": "https://example.org/x",
+      "title": "How to write a C program",
+      "existingTags": { "how": 3, "c": 4, "the": 1, "program": 1 },
+      "currentTags": [],
+      "max": 5
+    },
+    "expected": ["program"]
+  },
+  {
+    "name": "underscores and dots in tags are ignored when matching",
+    "input": {
+      "url": "https://example.org/x",
+      "title": "Node js tips and web dev",
+      "existingTags": { "node.js": 2, "web_dev": 1 },
+      "currentTags": [],
+      "max": 5
+    },
+    "expected": ["node.js", "web_dev"]
+  }
+]
