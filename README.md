@@ -102,6 +102,26 @@ Bookmark titles, descriptions and page metadata are written by other people. Eve
 
 Every write tool also takes an optional `confirm` token.
 
+## Skills
+
+The `skills/` folder holds agent skills that use these tools for common jobs. Install them with the [skills CLI](https://github.com/vercel-labs/skills):
+
+```sh
+npx skills add prokizzle/pinboard-mcp                                # pick skills
+npx skills add prokizzle/pinboard-mcp --skill pinboard-triage        # one skill
+npx skills add prokizzle/pinboard-mcp --list                         # see what is available
+```
+
+The CLI installs only the skills. They call this server, so add it to your MCP host as shown above.
+
+| Skill | What it does |
+| --- | --- |
+| `pinboard-triage` | Works through your unread bookmarks in batches: checks for dead links, proposes keep, mark read, retag or delete for each, and applies only what you approve. |
+| `pinboard-tag-cleanup` | Finds near-duplicate tags (case, plurals, separators, spelling), untagged bookmarks and duplicate bookmarks, and proposes merges, renames, tags and deletes for you to approve. |
+| `pinboard-research` | Answers "what have I saved about X?" from your own bookmarks, with URLs cited, and finds bookmarks you half remember. Read-only unless you ask it to save something. |
+
+Every change goes through you first, and bulk changes still need the server's confirm token. With writes off, the skills do the same analysis and give you the list of changes to make on pinboard.in yourself.
+
 ## Rate limits and caching
 
 Pinboard allows one API call every 3 seconds, and a full bookmark download (`posts/all`) once every 5 minutes. The server queues calls to respect both limits, and on a `429` or `503` it waits (honoring `Retry-After`, else 6 seconds, doubling) up to four times before giving up.
