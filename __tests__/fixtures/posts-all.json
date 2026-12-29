@@ -1,0 +1,68 @@
+[
+  {
+    "href": "https://private.example.org/notes",
+    "description": "Private planning notes",
+    "extended": "Only for me.",
+    "meta": "m6",
+    "hash": "h6",
+    "time": "2026-07-01T09:00:00Z",
+    "shared": "no",
+    "toread": "no",
+    "tags": "notes .private"
+  },
+  {
+    "href": "https://gone.example.net/old-post",
+    "description": "An old post that moved",
+    "extended": "",
+    "meta": "m5",
+    "hash": "h5",
+    "time": "2026-06-01T09:00:00Z",
+    "shared": "yes",
+    "toread": "no",
+    "tags": "dead javascript"
+  },
+  {
+    "href": "https://news.example.com/unread-story",
+    "description": "Database news of the week",
+    "extended": "Postgres and SQLite updates.",
+    "meta": "m4",
+    "hash": "h4",
+    "time": "2026-05-01T09:00:00Z",
+    "shared": "yes",
+    "toread": "yes",
+    "tags": "news database"
+  },
+  {
+    "href": "https://blog.example.com/untagged",
+    "description": "Thoughts on writing",
+    "extended": "A short essay.",
+    "meta": "m3",
+    "hash": "h3",
+    "time": "2026-04-01T09:00:00Z",
+    "shared": "yes",
+    "toread": "no",
+    "tags": ""
+  },
+  {
+    "href": "https://example.com/ruby-guide",
+    "description": "The Ruby guide",
+    "extended": "Second copy of the guide.",
+    "meta": "m2",
+    "hash": "h2",
+    "time": "2026-03-05T09:00:00Z",
+    "shared": "yes",
+    "toread": "no",
+    "tags": "ruby"
+  },
+  {
+    "href": "https://www.example.com/ruby-guide/?utm_source=feed",
+    "description": "A Ruby guide for beginners",
+    "extended": "Learn Ruby programming step by step.",
+    "meta": "m1",
+    "hash": "h1",
+    "time": "2026-01-10T09:00:00Z",
+    "shared": "yes",
+    "toread": "no",
+    "tags": "ruby programming"
+  }
+]
